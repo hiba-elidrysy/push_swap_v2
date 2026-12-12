@@ -6,56 +6,104 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 21:45:39 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/12 23:55:14 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <stddef.h>
-#include <unistd.h>
-#include <limits.h>
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <stddef.h>
+# include <unistd.h>
+# include <limits.h>
 
 typedef struct s_list
 {
-    int data;
-    int rank;
-    int digit;
-    struct s_list *next;
-}   t_list;
+	int				data;
+	int				rank;
+	int				digit;
+	struct s_list	*next;
+}	t_list;
 
-typedef enum s_mode
+typedef enum e_mode
 {
-    SA, //0
-    SB, //1
-    SS, //2
-    PA, //3
-    PB, //4
-    RA, //5
-    RB, //6
-    RR, //7
-    RRA, //8
-    RRB, //9
-    RRR //10
-}   t_mode;
+	SA,
+	SB,
+	SS,
+	PA,
+	PB,
+	RA,
+	RB,
+	RR,
+	RRA,
+	RRB,
+	RRR
+}	t_mode;
 
-typedef enum s_flags
+typedef enum e_flags
 {
-    ADAPTIVE, //0
-    SIMPLE, //1
-    MEDIUM, //2
-    COMPLEX, //3
-    BENCH, //4
-    NO_FLAG //5
-}   t_flags;
+	ADAPTIVE,
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	BENCH,
+	NO_FLAG
+}	t_flags;
 
 typedef struct s_stack
 {
-    t_list  *stack_a;
-    t_list  *stack_b;
-    int count;
-    int  *flags;
-    int *pos;
-    int *ops;
-    t_flags algo;
-}   t_stack;
+	t_list	*stack_a;
+	t_list	*stack_b;
+	int		count;
+	int		*flags;
+	int		*pos;
+	int		*ops;
+	t_flags	algo;
+}	t_stack;
+
+// helper functions
+int		ft_strcmp(const char *s1, const char *s2);
+int		ft_strlen(const char *str);
+
+// extracting flags
+int		find_flags(int *flags, int argc, char **argv);
+void	find_flags_pos(int *pos, int argc, char **argv);
+
+// select which algo to work with
+t_flags	which_alog(int *flags, int *pos);
+
+// checking the args if they are valid or no
+int		check_arg(char *str);
+int		is_valid(int *pos, int argc, char **argv);
+
+// joining all the args of numbers into one string
+char	*join_copy(int len, int *pos, int argc, char **argv);
+char	*ft_strjoin(int *pos, int argc, char **argv);
+
+// splitting the joined args
+int		count_words(char *str);
+int		count_characters(char **str);
+char	*create_word(char **str);
+int		add_words(char **splited, char **str, int count);
+char	**ft_split(char *str, int *count);
+
+// creating the integers table
+int		ft_atoi(char *str, int *value);
+int		extract_values(char **splited, int **num, int count);
+
+// detect the duplicates
+int		is_dup(int *num, int count);
+
+// everything related to the manipulation of the linked list
+t_list	*create_list(int *tab, int size);
+void	add_back_node(t_list **head, t_list *new);
+void	free_list(t_list *head);
+void	show_list(t_list *list);
+
+// for the freeing
+void	free_splited(char **splited);
+void	free_stack(t_stack *stack);
+
+#endif
