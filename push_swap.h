@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 18:59:09 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/12 21:45:39 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,4 +57,5 @@ typedef struct s_stack
     int  *flags;
     int *pos;
     int *ops;
+    t_flags algo;
 }   t_stack;

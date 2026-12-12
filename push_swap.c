@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 21:39:42 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:27:00 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ int	init_stack(t_stack *stack)
 
 	stack->stack_a = NULL;
 	stack->stack_b = NULL;
+	stack->count = 0;
+	stack->algo = NO_FLAG;
 	stack->flags = malloc(6 * sizeof(int));
 	stack->pos = malloc (2 * sizeof(int));
 	stack->ops = malloc(11 * sizeof(int));
@@ -183,8 +185,10 @@ char	*ft_strjoin(int *pos, int argc, char **argv)
 	while (i < argc)
 	{
 		if (i != pos[0] && i != pos[1])
+		{
 			len += ft_strlen(argv[i]);
-		len++;
+			len++;	
+		}
 		i++;
 	}
 	return (join_copy(len, pos, argc, argv));
@@ -295,6 +299,8 @@ char	**ft_split(char *str, int *count)
 	char	**splited;
 	char	*to_free;
 
+	if (!str)
+		return (NULL);
 	splited = NULL;
 	to_free = str;
 	*count = count_words(str);
@@ -385,9 +391,27 @@ int	is_dup(int *num, int count)
 	return (1);
 }
 
+t_flags	which_alog(int *flags, int *pos)
+{
+	int	i;
+	t_flags flag;
+
+	if (pos[0] == 0)
+		return (NO_FLAG);
+	i = 0;
+	while (i < 6)
+	{
+		if(i != 4 && flags[i] == 1)
+			flag = (t_flags)i;
+		i++;
+	}
+	return (flag);
+}
+
 int	load_stack(t_stack *stack, int argc, char **argv)
 {
 	char	**splited;
+	char	*total;
 	int		*num;
 
 	if (!find_flags(stack->flags, argc, argv))
@@ -395,7 +419,8 @@ int	load_stack(t_stack *stack, int argc, char **argv)
 	find_flags_pos(stack->pos, argc, argv);
 	if (!is_valid(stack->pos, argc, argv))
 		return (0);
-	splited = ft_split(ft_strjoin(stack->pos, argc, argv), &stack->count);
+	total = ft_strjoin(stack->pos, argc, argv);
+	splited = ft_split(total, &stack->count);
 	if (!extract_values(splited, &num, stack->count))
 	{
 		free_splited (splited);
@@ -403,6 +428,7 @@ int	load_stack(t_stack *stack, int argc, char **argv)
 	}
 	if (!is_dup(num, stack->count))
 		return (0);
+	stack->algo = which_alog(stack->flags, stack->pos);
 	free(num);
 	return (1);
 }
@@ -441,6 +467,9 @@ int	main(int argc, char **argv)
 		printf("pos : %d\n", stack.pos[i]);
 		i++;
 	}
+	printf("algo : %d\n", stack.algo);
+	printf("bench : %d\n", stack.flags[4]);
+
 	free_stack(&stack);
 	return (0);
 }
