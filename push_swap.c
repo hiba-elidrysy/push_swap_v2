@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 09:31:05 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:36:40 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,23 @@ static int	load_stack(t_stack *stack, int argc, char **argv)
 	stack->algo = which_alog(stack->flags, stack->pos);
 	stack->stack_a = create_list(num, stack->count);
 	show_list(stack->stack_a);
+
+	
+	// int i = 0;
+	// t_list *tmp;
+	// tmp = stack->stack_a;
+	// while (i < stack->count)
+	// {
+	// 	printf("data : %d index : %d\n", tmp->data, tmp->index);
+	// 	tmp = tmp->next;
+	// 	i++;
+	// }
+
+	printf("after sorting\n");
+	complex_sort(stack);
+	show_list(stack->stack_a);
+
+	// printf("count digit : %d\n", count_digits(stack->count - 1));
 	// printf("after operations\n");
 	// pb(stack);
 	// pb(stack);

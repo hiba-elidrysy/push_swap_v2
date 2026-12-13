@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 09:34:03 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:55:53 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 typedef struct s_list
 {
 	int				data;
-	int				rank;
+	int				index;
 	int				digit;
 	struct s_list	*next;
 }	t_list;
@@ -125,5 +125,12 @@ void	rr(t_stack *stack);
 void	rra(t_stack *stack);
 void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
+
+//sorting
+//simple
+//medium
+//complex
+void	indexation(t_list **list);
+void	complex_sort(t_stack *stack);
 
 #endif

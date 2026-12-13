@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:47:03 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 23:49:09 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 09:43:59 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ t_list	*create_list(int *tab, int size)
 		}
 		node->data = tab[i];
 		node->next = NULL;
-		node->rank = 0;
+		node->index = 0;
 		node->digit = 0;
 		add_back_node(&head, node);
 		i++;
