@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:09:21 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 23:48:53 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:07:11 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,16 @@ t_flags	which_alog(int *flags, int *pos)
 		i++;
 	}
 	return (flag);
+}
+
+int	is_there_args(int *pos, int argc)
+{
+	if (pos[0] || pos[1])
+	{
+		if(pos[0] && pos[1] && argc < 4)
+			return (0);
+		else if (argc < 3)
+			return (0);
+	}
+	return (1);
 }

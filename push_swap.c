@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 10:36:40 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:08:08 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ static int	load_stack(t_stack *stack, int argc, char **argv)
 	if (!find_flags(stack->flags, argc, argv))
 		return (0);
 	find_flags_pos(stack->pos, argc, argv);
+	if (!is_there_args(stack->pos, argc))
+		return (0);
 	if (!is_valid(stack->pos, argc, argv))
 		return (0);
 	splited = ft_split(ft_strjoin(stack->pos, argc, argv), &stack->count);

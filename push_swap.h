@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 10:55:53 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:07:52 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ int		ft_strlen(const char *str);
 // extracting flags
 int		find_flags(int *flags, int argc, char **argv);
 void	find_flags_pos(int *pos, int argc, char **argv);
+int	is_there_args(int *pos, int argc);
 
 // select which algo to work with
 t_flags	which_alog(int *flags, int *pos);
@@ -101,6 +102,7 @@ t_list	*create_list(int *tab, int size);
 void	add_back_node(t_list **head, t_list *new);
 void	free_list(t_list *head);
 void	show_list(t_list *list);
+int	list_size(t_list *list);
 
 // for the freeing
 void	free_splited(char **splited);

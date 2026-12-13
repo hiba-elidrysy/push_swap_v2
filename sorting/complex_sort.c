@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 09:42:40 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 10:55:26 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 13:41:22 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,19 +36,6 @@ static void	extract_digit(t_list **list)
 		tmp->index /= 2;
 		tmp = tmp->next;
 	}
-}
-
-static int	list_size(t_list *list)
-{
-	int	count;
-
-	count = 0;
-	while (list)
-	{
-		count++;
-		list = list->next;
-	}
-	return (count);
 }
 
 void	complex_sort(t_stack *stack)

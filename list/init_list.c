@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   init_list.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 23:47:03 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 09:43:59 by hel-idry         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "../push_swap.h"
 
@@ -77,4 +66,17 @@ void	show_list(t_list *list)
 		current = current->next;
 	}
 	printf("NULL : bottom\n");
+}
+
+int	list_size(t_list *list)
+{
+	int	count;
+
+	count = 0;
+	while (list)
+	{
+		count++;
+		list = list->next;
+	}
+	return (count);
 }
