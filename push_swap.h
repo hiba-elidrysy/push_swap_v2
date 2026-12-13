@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 23:55:14 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 01:26:28 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,5 +105,9 @@ void	show_list(t_list *list);
 // for the freeing
 void	free_splited(char **splited);
 void	free_stack(t_stack *stack);
+
+// showing the bench
+void	show_disorder(float disorder);
+void	show_bench(t_stack *stack);
 
 #endif

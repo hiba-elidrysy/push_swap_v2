@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/12 23:43:31 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 01:21:04 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ static int	init_stack(t_stack *stack)
 static int	load_stack(t_stack *stack, int argc, char **argv)
 {
 	char	**splited;
-	char	*total;
 	int		*num;
 
 	if (!find_flags(stack->flags, argc, argv))
@@ -48,13 +47,9 @@ static int	load_stack(t_stack *stack, int argc, char **argv)
 	find_flags_pos(stack->pos, argc, argv);
 	if (!is_valid(stack->pos, argc, argv))
 		return (0);
-	total = ft_strjoin(stack->pos, argc, argv);
-	splited = ft_split(total, &stack->count);
+	splited = ft_split(ft_strjoin(stack->pos, argc, argv), &stack->count);
 	if (!extract_values(splited, &num, stack->count))
-	{
-		free_splited (splited);
 		return (0);
-	}
 	if (!is_dup(num, stack->count))
 		return (0);
 	stack->algo = which_alog(stack->flags, stack->pos);
@@ -93,6 +88,8 @@ int	main(int argc, char **argv)
 	}
 	printf("algo : %d\n", stack.algo);
 	printf("bench : %d\n", stack.flags[4]);
+	if (stack.flags[4])
+		show_bench(&stack);
 	free_stack(&stack);
 	return (0);
 }
