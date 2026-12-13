@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 01:21:04 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 01:28:34 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,6 @@ static int	load_stack(t_stack *stack, int argc, char **argv)
 int	main(int argc, char **argv)
 {
 	t_stack	stack;
-	int		i;
 
 	if (argc < 2)
 		return (0);
@@ -74,20 +73,6 @@ int	main(int argc, char **argv)
 		free_stack(&stack);
 		return (0);
 	}
-	i = 0;
-	while (i < 6)
-	{
-		printf("flag : %d\n", stack.flags[i]);
-		i++;
-	}
-	i = 0;
-	while (i < 2)
-	{
-		printf("pos : %d\n", stack.pos[i]);
-		i++;
-	}
-	printf("algo : %d\n", stack.algo);
-	printf("bench : %d\n", stack.flags[4]);
 	if (stack.flags[4])
 		show_bench(&stack);
 	free_stack(&stack);
