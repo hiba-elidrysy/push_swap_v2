@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:39 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 01:28:34 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 09:31:05 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,21 @@ static int	load_stack(t_stack *stack, int argc, char **argv)
 	stack->algo = which_alog(stack->flags, stack->pos);
 	stack->stack_a = create_list(num, stack->count);
 	show_list(stack->stack_a);
+	// printf("after operations\n");
+	// pb(stack);
+	// pb(stack);
+	// pb(stack);
+	// show_list(stack->stack_a);
+	// show_list(stack->stack_b);
+	// sa(stack);
+	// show_list(stack->stack_a);
+	// show_list(stack->stack_b);
+	// ra(stack);
+	// show_list(stack->stack_a);
+	// show_list(stack->stack_b);
+	// rrr(stack);
+	// show_list(stack->stack_a);
+	// show_list(stack->stack_b);
 	free(num);
 	return (1);
 }
