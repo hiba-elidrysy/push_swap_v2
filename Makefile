@@ -10,7 +10,7 @@ SRC = 	push_swap.c \
 		bench/show_bench.c list/init_list.c \
 		operations/push_ops.c operations/reverse_rotate_ops.c operations/rotate_ops.c operations/swap_ops.c \
 		parsing/build_total.c parsing/check_args.c parsing/extract_numbers.c parsing/flags.c parsing/freeing.c parsing/helpers.c parsing/split.c \
-		sorting/complex_sort.c sorting/indexation.c
+		sorting/complex_sort.c sorting/indexation.c sorting/sorting.c
 
 HEADER = push_swap.h
 

@@ -6,7 +6,7 @@
 /*   By: hel-idry <hel-idry@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 23:39:42 by hel-idry          #+#    #+#             */
-/*   Updated: 2026/12/13 14:07:52 by hel-idry         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:31:50 by hel-idry         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,7 @@ void	rrb(t_stack *stack);
 void	rrr(t_stack *stack);
 
 //sorting
+void    ft_sorting(t_stack *stack);
 //simple
 //medium
 //complex
